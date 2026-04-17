@@ -60,4 +60,33 @@ class GildedRoseTest {
             assertTrue(item.quality <= 50);
         }
     }
+
+    @Nested
+    class AgedBrieTests {
+        @Test
+        void agedBrie_qualityIncreasesByOneEachDay() {
+            Item item = new Item("Aged Brie", 10, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(9, item.sellIn);
+            assertEquals(21, item.quality);
+        }
+
+        @Test
+        void agedBrie_qualityIncreasesByTwoAfterSellByDate() {
+            Item item = new Item("Aged Brie", 0, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(-1, item.sellIn);
+            assertEquals(22, item.quality);
+        }
+
+        @Test
+        void agedBrie_qualityNeverExceedsFifty() {
+            Item item = new Item("Aged Brie", 10, 50);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertTrue(item.quality <= 50);
+        }
+    }
 }

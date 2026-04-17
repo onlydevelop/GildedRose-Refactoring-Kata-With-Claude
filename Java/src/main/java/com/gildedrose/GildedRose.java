@@ -15,13 +15,13 @@ class GildedRose {
         for (int i = 0; i < items.length; i++) {
             Item item = items[i];
 
-            if (item.name.equals("Sulfuras, Hand of Ragnaros")) {
+            if (item.name.equals(SULFURAS)) {
                 continue;
             }
 
-            if (item.name.equals("Aged Brie")) {
+            if (item.name.equals(AGED_BRIE)) {
                 updateAgedBrieQuality(item);
-            } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+            } else if (item.name.equals(BACKSTAGE_PASS)) {
                 updateBackstagePassQuality(item);
             } else {
                 updateRegularItemQuality(item);
@@ -30,9 +30,9 @@ class GildedRose {
             item.sellIn = item.sellIn - 1;
 
             if (item.sellIn < 0) {
-                if (item.name.equals("Aged Brie")) {
+                if (item.name.equals(AGED_BRIE)) {
                     updateAgedBrieQuality(item);
-                } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                } else if (item.name.equals(BACKSTAGE_PASS)) {
                     item.quality = 0;
                 } else {
                     updateRegularItemQuality(item);

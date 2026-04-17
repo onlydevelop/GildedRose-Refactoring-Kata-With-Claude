@@ -136,6 +136,7 @@ class GildedRoseTest {
 
     @Test
     void item_toStringContainsFields() {
-        assertNotNull(new Item("Foo", 5, 10).toString());
+        String s = new Item("Foo", 5, 10).toString();
+        assertTrue(s.contains("Foo"));
     }
 }

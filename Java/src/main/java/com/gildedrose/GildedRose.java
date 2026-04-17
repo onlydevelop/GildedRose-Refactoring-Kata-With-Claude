@@ -21,7 +21,6 @@ class GildedRose {
     private static Map<String, ItemUpdater> buildRegistry() {
         Map<String, ItemUpdater> registry = new HashMap<>();
         registry.put(AGED_BRIE, new AgedBrieUpdater());
-        registry.put(SULFURAS, new SulfurasUpdater());
         registry.put(BACKSTAGE_PASS, new BackstagePassUpdater());
         return registry;
     }

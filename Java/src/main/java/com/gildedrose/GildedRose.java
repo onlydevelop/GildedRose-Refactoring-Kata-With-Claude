@@ -22,21 +22,7 @@ class GildedRose {
                 if (item.name.equals("Aged Brie")) {
                     updateAgedBrieQuality(item);
                 } else {
-                    if (item.quality < 50) {
-                        item.quality = item.quality + 1;
-
-                        if (item.sellIn < 11) {
-                            if (item.quality < 50) {
-                                item.quality = item.quality + 1;
-                            }
-                        }
-
-                        if (item.sellIn < 6) {
-                            if (item.quality < 50) {
-                                item.quality = item.quality + 1;
-                            }
-                        }
-                    }
+                    updateBackstagePassQuality(item);
                 }
             }
 
@@ -53,7 +39,7 @@ class GildedRose {
                             }
                         }
                     } else {
-                        item.quality = item.quality - item.quality;
+                        item.quality = 0;
                     }
                 } else {
                     updateAgedBrieQuality(item);
@@ -64,6 +50,18 @@ class GildedRose {
 
     private void updateAgedBrieQuality(Item item) {
         if (item.quality < 50) {
+            item.quality = item.quality + 1;
+        }
+    }
+
+    private void updateBackstagePassQuality(Item item) {
+        if (item.quality < 50) {
+            item.quality = item.quality + 1;
+        }
+        if (item.sellIn < 11 && item.quality < 50) {
+            item.quality = item.quality + 1;
+        }
+        if (item.sellIn < 6 && item.quality < 50) {
             item.quality = item.quality + 1;
         }
     }

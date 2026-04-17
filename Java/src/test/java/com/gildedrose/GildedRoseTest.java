@@ -23,4 +23,41 @@ class GildedRoseTest {
             assertTrue(s.contains("Foo"));
         }
     }
+
+    @Nested
+    class NormalItemTests {
+        @Test
+        void normalItem_qualityAndSellInDecreaseByOneEachDay() {
+            Item item = new Item("Normal Item", 10, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(9, item.sellIn);
+            assertEquals(19, item.quality);
+        }
+
+        @Test
+        void normalItem_qualityDegradesTwiceAsFastAfterSellByDate() {
+            Item item = new Item("Normal Item", 0, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(-1, item.sellIn);
+            assertEquals(18, item.quality);
+        }
+
+        @Test
+        void normalItem_qualityNeverGoesNegative() {
+            Item item = new Item("Normal Item", 0, 1);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertTrue(item.quality >= 0);
+        }
+
+        @Test
+        void normalItem_qualityNeverExceedsFifty() {
+            Item item = new Item("Normal Item", 10, 50);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertTrue(item.quality <= 50);
+        }
+    }
 }

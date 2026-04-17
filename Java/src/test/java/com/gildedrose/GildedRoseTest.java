@@ -108,4 +108,51 @@ class GildedRoseTest {
             assertEquals(80, item.quality);
         }
     }
+
+    @Nested
+    class BackstagePassTests {
+        @Test
+        void backstagePass_qualityIncreasesByOneWhenSellInAboveTen() {
+            Item item = new Item("Backstage passes to a TAFKAL80ETC concert", 15, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(14, item.sellIn);
+            assertEquals(21, item.quality);
+        }
+
+        @Test
+        void backstagePass_qualityIncreasesByTwoWhenSellInTenOrLess() {
+            Item item = new Item("Backstage passes to a TAFKAL80ETC concert", 10, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(9, item.sellIn);
+            assertEquals(22, item.quality);
+        }
+
+        @Test
+        void backstagePass_qualityIncreasesByThreeWhenSellInFiveOrLess() {
+            Item item = new Item("Backstage passes to a TAFKAL80ETC concert", 5, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(4, item.sellIn);
+            assertEquals(23, item.quality);
+        }
+
+        @Test
+        void backstagePass_qualityDropsToZeroAfterConcert() {
+            Item item = new Item("Backstage passes to a TAFKAL80ETC concert", 0, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(-1, item.sellIn);
+            assertEquals(0, item.quality);
+        }
+
+        @Test
+        void backstagePass_qualityNeverExceedsFifty() {
+            Item item = new Item("Backstage passes to a TAFKAL80ETC concert", 5, 49);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertTrue(item.quality <= 50);
+        }
+    }
 }

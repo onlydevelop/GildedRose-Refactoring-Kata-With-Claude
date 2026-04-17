@@ -11,34 +11,27 @@ class GildedRose {
         for (int i = 0; i < items.length; i++) {
             Item item = items[i];
 
-            if (!item.name.equals("Aged Brie")
-                    && !item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
-                    updateRegularItemQuality(item);
-                }
-            } else {
-                if (item.name.equals("Aged Brie")) {
-                    updateAgedBrieQuality(item);
-                } else {
-                    updateBackstagePassQuality(item);
-                }
+            if (item.name.equals("Sulfuras, Hand of Ragnaros")) {
+                continue;
             }
 
-            if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
-                item.sellIn = item.sellIn - 1;
+            if (item.name.equals("Aged Brie")) {
+                updateAgedBrieQuality(item);
+            } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                updateBackstagePassQuality(item);
+            } else {
+                updateRegularItemQuality(item);
             }
+
+            item.sellIn = item.sellIn - 1;
 
             if (item.sellIn < 0) {
-                if (!item.name.equals("Aged Brie")) {
-                    if (!item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                        if (!item.name.equals("Sulfuras, Hand of Ragnaros")) {
-                            updateRegularItemQuality(item);
-                        }
-                    } else {
-                        item.quality = 0;
-                    }
-                } else {
+                if (item.name.equals("Aged Brie")) {
                     updateAgedBrieQuality(item);
+                } else if (item.name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                    item.quality = 0;
+                } else {
+                    updateRegularItemQuality(item);
                 }
             }
         }

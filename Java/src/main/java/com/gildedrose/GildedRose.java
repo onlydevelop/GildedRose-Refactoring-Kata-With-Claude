@@ -19,24 +19,14 @@ class GildedRose {
                 continue;
             }
 
+            item.sellIn = item.sellIn - 1;
+
             if (item.name.equals(AGED_BRIE)) {
                 updateAgedBrieQuality(item);
             } else if (item.name.equals(BACKSTAGE_PASS)) {
                 updateBackstagePassQuality(item);
             } else {
                 updateRegularItemQuality(item);
-            }
-
-            item.sellIn = item.sellIn - 1;
-
-            if (item.sellIn < 0) {
-                if (item.name.equals(AGED_BRIE)) {
-                    updateAgedBrieQuality(item);
-                } else if (item.name.equals(BACKSTAGE_PASS)) {
-                    item.quality = 0;
-                } else {
-                    updateRegularItemQuality(item);
-                }
             }
         }
     }

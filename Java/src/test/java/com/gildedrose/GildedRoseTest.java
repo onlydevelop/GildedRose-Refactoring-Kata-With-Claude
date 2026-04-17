@@ -166,5 +166,14 @@ class GildedRoseTest {
             assertEquals(9, item.sellIn);
             assertEquals(18, item.quality);
         }
+
+        @Test
+        void conjuredItem_qualityDegradesByFourAfterSellByDate() {
+            Item item = new Item("Conjured Mana Cake", 0, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(-1, item.sellIn);
+            assertEquals(16, item.quality);
+        }
     }
 }

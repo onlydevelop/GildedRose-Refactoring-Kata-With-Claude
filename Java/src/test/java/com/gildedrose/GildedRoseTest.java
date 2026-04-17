@@ -89,4 +89,23 @@ class GildedRoseTest {
             assertTrue(item.quality <= 50);
         }
     }
+
+    @Nested
+    class SulfurasTests {
+        @Test
+        void sulfuras_sellInNeverChanges() {
+            Item item = new Item("Sulfuras, Hand of Ragnaros", 5, 80);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(5, item.sellIn);
+        }
+
+        @Test
+        void sulfuras_qualityIsAlways80() {
+            Item item = new Item("Sulfuras, Hand of Ragnaros", 5, 80);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(80, item.quality);
+        }
+    }
 }

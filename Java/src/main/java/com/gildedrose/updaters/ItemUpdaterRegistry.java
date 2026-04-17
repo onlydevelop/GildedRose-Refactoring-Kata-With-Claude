@@ -17,7 +17,7 @@ public class ItemUpdaterRegistry {
     }
 
     public ItemUpdater forItem(Item item) {
-        if (item.name.startsWith("Conjured")) {
+        if (item.name.startsWith(GildedRose.CONJURED_PREFIX)) {
             return CONJURED;
         }
         return map.getOrDefault(item.name, DEFAULT);

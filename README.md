@@ -1,3 +1,7 @@
+This is a forked repo from one of [Emily Bache's](https://github.com/emilybache) famous refactoring kata.
+
+The purpose of this repo is to evaluate and learn on refactoring exercise by Claude. I have cleaned up the directories for all other langugaes but kept Java for my exploration.
+
 # Gilded Rose Refactoring Kata
 
 This Kata was originally created by Terry Hughes (http://twitter.com/TerryHughes). It is already on GitHub [here](https://github.com/NotMyself/GildedRose). See also [Bobby Johnson's description of the kata](http://iamnotmyself.com/2011/02/13/refactor-this-the-gilded-rose-kata/).

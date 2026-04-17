@@ -7,13 +7,13 @@ class BackstagePassUpdater implements ItemUpdater {
             item.quality = 0;
             return;
         }
-        if (item.quality < 50) {
+        if (item.quality < MAX_QUALITY) {
             item.quality = item.quality + 1;
         }
-        if (item.sellIn < 10 && item.quality < 50) {
+        if (item.sellIn < 10 && item.quality < MAX_QUALITY) {
             item.quality = item.quality + 1;
         }
-        if (item.sellIn < 5 && item.quality < 50) {
+        if (item.sellIn < 5 && item.quality < MAX_QUALITY) {
             item.quality = item.quality + 1;
         }
     }

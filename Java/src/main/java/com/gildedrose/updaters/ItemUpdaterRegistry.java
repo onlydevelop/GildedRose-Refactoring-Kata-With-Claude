@@ -7,6 +7,7 @@ import java.util.Map;
 
 public class ItemUpdaterRegistry {
     private static final ItemUpdater DEFAULT = new DefaultItemUpdater();
+    private static final ItemUpdater CONJURED = new ConjuredItemUpdater();
     private final Map<String, ItemUpdater> map;
 
     public ItemUpdaterRegistry() {
@@ -16,6 +17,9 @@ public class ItemUpdaterRegistry {
     }
 
     public ItemUpdater forItem(Item item) {
+        if (item.name.startsWith("Conjured")) {
+            return CONJURED;
+        }
         return map.getOrDefault(item.name, DEFAULT);
     }
 }

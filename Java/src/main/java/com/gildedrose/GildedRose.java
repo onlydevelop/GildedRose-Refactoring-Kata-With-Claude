@@ -15,10 +15,15 @@ class GildedRose {
 
     public GildedRose(Item[] items) {
         this.items = items;
-        updaters = new HashMap<>();
-        updaters.put(AGED_BRIE, new AgedBrieUpdater());
-        updaters.put(SULFURAS, new SulfurasUpdater());
-        updaters.put(BACKSTAGE_PASS, new BackstagePassUpdater());
+        updaters = buildRegistry();
+    }
+
+    private static Map<String, ItemUpdater> buildRegistry() {
+        Map<String, ItemUpdater> registry = new HashMap<>();
+        registry.put(AGED_BRIE, new AgedBrieUpdater());
+        registry.put(SULFURAS, new SulfurasUpdater());
+        registry.put(BACKSTAGE_PASS, new BackstagePassUpdater());
+        return registry;
     }
 
     public void updateQuality() {

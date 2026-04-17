@@ -1,9 +1,11 @@
 package com.gildedrose;
 
-class GildedRose {
-    static final String AGED_BRIE = "Aged Brie";
-    static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
-    static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
+import com.gildedrose.updaters.ItemUpdaterRegistry;
+
+public class GildedRose {
+    public static final String AGED_BRIE = "Aged Brie";
+    public static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    public static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
 
     Item[] items;
 

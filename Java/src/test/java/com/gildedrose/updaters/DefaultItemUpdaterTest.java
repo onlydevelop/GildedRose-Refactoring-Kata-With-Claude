@@ -1,5 +1,7 @@
-package com.gildedrose;
+package com.gildedrose.updaters;
 
+import com.gildedrose.GildedRose;
+import com.gildedrose.Item;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

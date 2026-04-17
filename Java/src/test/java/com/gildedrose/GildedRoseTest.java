@@ -155,4 +155,16 @@ class GildedRoseTest {
             assertTrue(item.quality <= 50);
         }
     }
+
+    @Nested
+    class ConjuredItemTests {
+        @Test
+        void conjuredItem_qualityDegradesByTwoEachDay() {
+            Item item = new Item("Conjured Mana Cake", 10, 20);
+            GildedRose app = new GildedRose(new Item[]{item});
+            app.updateQuality();
+            assertEquals(9, item.sellIn);
+            assertEquals(18, item.quality);
+        }
+    }
 }

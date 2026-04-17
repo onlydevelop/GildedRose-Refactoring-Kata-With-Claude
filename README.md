@@ -70,7 +70,9 @@ See the commit history with specific suffix for RED/GREEN/REFACTOR:
 
 The documentation is also well structured.
 
-![docs folder screenshot](./docs_screenshot.png)
+![docs folder screenshot](docs/docs_screenshot.png)
+
+======= Below is the content of original README file ========
 
 # Gilded Rose Refactoring Kata
 

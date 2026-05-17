@@ -72,7 +72,7 @@ The documentation is also well structured.
 
 ![docs folder screenshot](docs/docs_screenshot.png)
 
-======= Below is the content of original README file ========
+# ======= Below is the content of original README file ========
 
 # Gilded Rose Refactoring Kata
 
